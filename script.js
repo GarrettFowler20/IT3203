@@ -1,8 +1,3 @@
-
-
-
-
-
 const quizQuestions = 
 [
     "What is the primary function of a web server?",
@@ -247,10 +242,22 @@ function submitQuiz()
         if (userAnswersChecked[i] === "Correct") 
         {
             document.getElementById("question" + i).firstChild.style.color = "green";
+
+            // add a numical score to each question, either 0/1 or 1/1
+            let scoreDisplay = document.createElement("p");
+            scoreDisplay.textContent = "Score: 1/1";
+            scoreDisplay.style.fontWeight = "bold";
+            document.getElementById("question" + i).appendChild(scoreDisplay);
         }
         else 
         {
             document.getElementById("question" + i).firstChild.style.color = "red";
+
+            // add a numical score to each question, either 0/1 or 1/1
+            let scoreDisplay = document.createElement("p");
+            scoreDisplay.textContent = "Score: 0/1";
+            scoreDisplay.style.fontWeight = "bold";
+            document.getElementById("question" + i).appendChild(scoreDisplay);
         }
     }
 
@@ -287,7 +294,11 @@ function submitQuiz()
     //document.getElementById("quizContainer").insertBefore(scoreDisplay, document.getElementById("quizContainer").firstChild);
     document.getElementById("quizResults").appendChild(scoreDisplay);
 
-    console.log(getGradeLetter((score/correctAnswers.length)));
+    // Add "pass" or "fail" based on the score
+    let passFailDisplay = document.createElement("h2");
+    passFailDisplay.textContent = (score/correctAnswers.length) * 100 > 60 ? "Pass" : "Fail";
+    document.getElementById("quizResults").appendChild(passFailDisplay);
+
 
     timeSpentDisplay.textContent = `Time Spent: ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
     //document.getElementById("quizContainer").insertBefore(timeSpentDisplay, document.getElementById("quizContainer").firstChild);
@@ -439,28 +450,3 @@ function resetQuiz()
     document.getElementById("quizInformation").style.display = "block";
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

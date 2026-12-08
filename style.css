@@ -18,6 +18,7 @@ body{ /* Sets the standard for the body, sets the font, text colors, and a few o
 main { /* Just sets a margin and max-width to keep the content centered */
     margin: 50px auto;
     max-width: 800px;
+    width: 90%;
     flex: 1;
 }
 
@@ -54,6 +55,9 @@ li {
 
 img { /* Used for the image about the web server diagram */
     border: 5px solid #56494C;
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
 
@@ -77,8 +81,9 @@ nav ul { /* For the nav bar */
     list-style-type: none;
     margin: 0;
     padding: 10px;
-    display:flex; 
-    flex-wrap:wrap;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     background-color: #847E89;
 }
 nav a { /* For the text in the nav bar */
@@ -86,6 +91,7 @@ nav a { /* For the text in the nav bar */
     color: #E7E6F7;
     padding: 11px;
     margin: 5px;
+    display: block;
 }
 nav a:hover { /* For the text in the nav bar when hovered over */
     background-color: #AFBFC0;
@@ -193,4 +199,121 @@ button {
     border: none;
     border-radius: 5px;
     cursor: pointer;
+}
+
+/* Tablet Media Query */
+@media screen and (max-width: 900px) {
+
+    main {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    nav ul {
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 8px;
+        margin: 3px;
+    }
+
+    #staticDynamic {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .question {
+        padding: 25px;
+    }
+
+    #timer {
+        font-size: 16px;
+        padding: 7px;
+    }
+}
+
+
+/* Phone Media Query */
+@media screen and (max-width: 600px) {
+
+    /* Overall layout */
+    main {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    body {
+        font-size: 16px;
+    }
+
+    /* Navigation */
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        padding: 5px;
+    }
+
+    nav a {
+        display: block;
+        padding: 8px;
+        margin: 2px;
+    }
+
+    /* Images */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Tables */
+    .table-container {
+        overflow-x: auto;
+    }
+
+    /* Static vs dynamic sections */
+    #staticDynamic {
+        grid-template-columns: 1fr;
+    }
+
+    /* Quiz questions */
+    .question {
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    .question h3 {
+        margin-top: 0;
+    }
+
+    .question input[type="text"] {
+        width: 100%;
+    }
+
+    button {
+        padding: 12px 18px;
+        max-width: 100%;
+    }
+
+    /* Quiz timer */
+    #timer {
+        font-size: 14px;
+        padding: 5px;
+        top: 5px;
+        right: 5px;
+    }
+
+    /* Table of contents */
+    .tableOfContents a,
+    .tableOfContents li {
+        font-size: 17px;
+    }
+
+    /* Footer */
+    footer {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
 }
